@@ -4,10 +4,11 @@ class Solution:
         for c in s:
             if c in ('(', '[', '{'):
                 stk.append(c)
-            elif len(stk) == 0:
+            elif not stk:
                 return False
             elif (c == ')' and stk[-1] == '(') or (c == ']' and stk[-1] == '[') or (c == '}' and stk[-1] == '{'):
                 stk.pop()
             else:
                 return False
+        
         return len(stk) == 0
