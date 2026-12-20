@@ -1,15 +1,12 @@
 class Solution:
     def isPalindrome(self, x: int) -> bool:
-        if x < 0:
-            return False
-        elif x < 10:
-            return True
+        if x < 0: return False
+        if x <= 9: return True
+
+        start, result = x, 0
+        while start > 0:
+            d, r = start // 10, start % 10
+            result = (result * 10) + r
+            start = d
         
-        s = str(x)
-        start, end = 0, len(s) - 1
-        while start < end:
-            if s[start] != s[end]:
-                return False
-            start += 1
-            end -= 1
-        return True
+        return x == result
