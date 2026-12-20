@@ -1,20 +1,25 @@
 class Solution:
-    def merge(self, nums1: List[int], m: int, nums2: List[int], n: int) -> None:
+    def merge(self, nums1: list[int], m: int, nums2: list[int], n: int) -> None:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-        p1, p2, i = m - 1, n - 1, len(nums1) - 1
+        i, j, k = m - 1, n - 1, len(nums1) - 1
 
-        while p1 >= 0 and p2 >= 0 and i >= 0:
-            if nums1[p1] >= nums2[p2]:
-                nums1[i] = nums1[p1]
-                p1 -= 1
+        while i >= 0 and j >= 0 and k >= 0:
+            if nums1[i] >= nums2[j]:
+                nums1[k] = nums1[i]
+                i -= 1
             else:
-                nums1[i] = nums2[p2]
-                p2 -= 1
-            i -= 1
+                nums1[k] = nums2[j]
+                j -= 1
+            k -= 1
         
-        while p2 >= 0 and i >= 0:
-            nums1[i] = nums2[p2]
-            p2 -= 1
+        while i >= 0:
+            nums1[k] = nums1[i]
             i -= 1
+            k -= 1
+        
+        while j >= 0:
+            nums1[k] = nums2[j]
+            j -= 1
+            k -= 1
