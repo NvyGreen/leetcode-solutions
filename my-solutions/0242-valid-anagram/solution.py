@@ -1,13 +1,13 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        freqs = [0] * 26
+        freqs = defaultdict(int)
         for c in s:
-            freqs[ord(c) - ord('a')] += 1
+            freqs[c] += 1
         
         for c in t:
-            freqs[ord(c) - ord('a')] -= 1
-            if freqs[ord(c) - ord('a')] < 0:
+            if freqs[c] <= 0:
                 return False
+            freqs[c] -= 1
         
-        check = set(freqs)
+        check = set(freqs.values())
         return len(check) == 1 and 0 in check
