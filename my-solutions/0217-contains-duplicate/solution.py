@@ -1,8 +1,8 @@
 class Solution:
-    def containsDuplicate(self, nums: List[int]) -> bool:
-        st = set()
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        dedup = set()
         for num in nums:
-            if num in st:
+            if num in dedup:
                 return True
-            st.add(num)
+            dedup.add(num)
         return False
