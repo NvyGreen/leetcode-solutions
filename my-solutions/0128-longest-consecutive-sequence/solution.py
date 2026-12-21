@@ -1,8 +1,7 @@
 class Solution:
-    def longestConsecutive(self, nums: List[int]) -> int:
-        if len(nums) == 0:
-            return 0
-        
+    def longestConsecutive(self, nums: list[int]) -> int:
+        if len(nums) == 0: return 0
+
         longest, lookup = 1, set(nums)
         for num in lookup:
             if num - 1 not in lookup:
