@@ -1,24 +1,24 @@
 class Solution:
     def canFinish(self, numCourses: int, prerequisites: list[list[int]]) -> bool:
         edges = defaultdict(list)
-        indgr = [0] * numCourses
+        indeg = [0] * numCourses
 
         for course, prereq in prerequisites:
-            indgr[course] += 1
+            indeg[course] += 1
             edges[prereq].append(course)
         
         queue = deque([])
         for i in range(numCourses):
-            if indgr[i] == 0:
+            if indeg[i] == 0:
                 queue.append(i)
-        schedule = set()
-
-        while len(queue) > 0:
-            taken = queue.popleft()
-            for course in edges[taken]:
-                indgr[course] -= 1
-                if indgr[course] == 0:
-                    queue.append(course)
-            schedule.add(taken)
         
-        return len(schedule) == numCourses
+        order = []
+        while len(queue) > 0:
+            prereq = queue.popleft()
+            for course in edges[prereq]:
+                indeg[course] -= 1
+                if indeg[course] == 0:
+                    queue.append(course)
+            order.append(prereq)
+        
+        return len(order) == numCourses
