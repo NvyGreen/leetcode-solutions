@@ -1,62 +1,59 @@
 class LRUCache:
 
     def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = {}
         self.head = Node()
         self.tail = Node()
         self.head.next = self.tail
         self.tail.prev = self.head
-
-        self.cache = {}
-        self.capacity = capacity
         
 
     def get(self, key: int) -> int:
-        if key not in self.cache:
+        node = self.cache.get(key, None)
+        if node is None:
             return -1
-        
-        node = self.cache[key]
         self._remove(node)
         self._add_front(node)
         return node.val
         
 
     def put(self, key: int, value: int) -> None:
-        if key in self.cache:
+        if key not in self.cache:
+            while len(self.cache) + 1 > self.capacity:
+                node = self.tail.prev
+                self._remove(node)
+                del self.cache[node.key]
+            
+            node = Node(key, value)
+            self._add_front(node)
+            self.cache[key] = node
+        else:
             node = self.cache[key]
+            node.val = value
             self._remove(node)
             self._add_front(node)
-            node.val = value
-            return
-        
-        if len(self.cache) == self.capacity:
-            node = self.tail.prev
-            self._remove(node)
-            del self.cache[node.key]
-        
-        node = Node(key, value)
-        self._add_front(node)
-        self.cache[key] = node
     
 
-    def _remove(self, node) -> None:
-        node.prev.next = node.next
-        node.next.prev = node.prev
-    
-    def _add_front(self, node) -> None:
-        node.next = self.head.next
+    def _add_front(self, node: Node) -> None:
         node.prev = self.head
+        node.next = self.head.next
         self.head.next.prev = node
         self.head.next = node
+    
+
+    def _remove(self, node: Node) -> None:
+        node.prev.next = node.next
+        node.next.prev = node.prev
         
 
 
 class Node:
-    def __init__(self, key: int = -1, val: int = -1, prev = None, nxt = None):
+    def __init__(self, key: int = -1, val: int = -1, prev: Node | None = None, nxt: Node | None = None):
         self.key = key
         self.val = val
         self.prev = prev
         self.next = nxt
-
 
 # Your LRUCache object will be instantiated and called as such:
 # obj = LRUCache(capacity)
