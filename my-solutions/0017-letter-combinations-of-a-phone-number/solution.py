@@ -1,5 +1,5 @@
 class Solution:
-    mapping = {
+    mp = {
         '2': ['a', 'b', 'c'],
         '3': ['d', 'e', 'f'],
         '4': ['g', 'h', 'i'],
@@ -7,20 +7,20 @@ class Solution:
         '6': ['m', 'n', 'o'],
         '7': ['p', 'q', 'r', 's'],
         '8': ['t', 'u', 'v'],
-        '9': ['w', 'x', 'y', 'z'],
+        '9': ['w', 'x', 'y', 'z']
     }
-
-    def letterCombinations(self, digits: str) -> List[str]:
+    
+    def letterCombinations(self, digits: str) -> list[str]:
         return self.helper(digits, 0, [])
     
 
-    def helper(self, digits: str, index: int, running: List[str]) -> List[str]:
-        if index >= len(digits):
-            return [''.join(running)]
+    def helper(self, digits: str, idx: int, run: list[str]) -> list[str]:
+        if len(run) == len(digits):
+            return [''.join(run)]
         
+        digit = digits[idx]
         result = []
-        digitMap = self.mapping[digits[index]]
-        for i in range(len(digitMap)):
-            result += self.helper(digits, index + 1, running + [digitMap[i]])
+        for c in self.mp[digit]:
+            result += self.helper(digits, idx + 1, run + [c])
         
         return result
