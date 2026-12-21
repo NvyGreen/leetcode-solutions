@@ -4,8 +4,8 @@ class Solution:
         complement = defaultdict(int)
         complement[0] = 1
 
-        for i in range(len(nums)):
-            running += nums[i]
+        for num in nums:
+            running += num
             if running - k in complement:
                 result += complement[running - k]
             complement[running] += 1
