@@ -1,16 +1,12 @@
 class Solution:
-    def minMeetingRooms(self, intervals: List[List[int]]) -> int:
+    def minMeetingRooms(self, intervals: list[list[int]]) -> int:
         intervals.sort()
         rooms = 0
-        queue = []
-
+        heap = []
+        
         for start, end in intervals:
-            while len(queue) > 0 and start >= queue[0]:
-                heapq.heappop(queue)
-            
-            if len(queue) == rooms:
-                rooms += 1
-            
-            heapq.heappush(queue, end)
+            while len(heap) > 0 and heap[0] <= start: heapq.heappop(heap)
+            if len(heap) == rooms: rooms += 1
+            heapq.heappush(heap, end)
         
         return rooms
