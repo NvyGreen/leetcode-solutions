@@ -1,15 +1,19 @@
 class Solution:
-    def merge(self, intervals: List[List[int]]) -> List[List[int]]:
+    def merge(self, intervals: list[list[int]]) -> list[list[int]]:
         intervals.sort()
-        result = [intervals[0]]
-        lastStart, lastEnd = result[-1]
+        prevStart, prevEnd = intervals[0]
+        merged = [[prevStart, prevEnd]]
+        print(intervals)
 
         for i in range(1, len(intervals)):
-            currStart, currEnd = intervals[i]
-            if currStart <= lastEnd:
-                result[-1] = [min(lastStart, currStart), max(lastEnd, currEnd)]
+            start, end = intervals[i]
+            if prevStart <= start <= prevEnd:
+                prevStart = min(start, prevStart)
+                prevEnd = max(end, prevEnd)
+                merged[-1] = [prevStart, prevEnd]
             else:
-                result.append([currStart, currEnd])
-            lastStart, lastEnd = result[-1]
+                merged.append([start, end])
+                prevStart, prevEnd = merged[-1]
         
-        return result
+        return merged
+
