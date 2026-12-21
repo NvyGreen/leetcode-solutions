@@ -1,12 +1,12 @@
 class Solution:
-    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
-        stk = []
-        answer = [0] * len(temperatures)
+    def dailyTemperatures(self, temperatures: list[int]) -> list[int]:
+        n = len(temperatures)
+        stk, result = [], [0] * n
 
-        for i in range(len(temperatures)):
+        for i in range(n):
             while len(stk) > 0 and temperatures[stk[-1]] < temperatures[i]:
-                answer[stk[-1]] = i - stk[-1]
-                stk.pop()
+                j = stk.pop()
+                result[j] = i - j
             stk.append(i)
         
-        return answer
+        return result
