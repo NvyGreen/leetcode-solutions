@@ -1,44 +1,43 @@
 class Solution:
     def orangesRotting(self, grid: list[list[int]]) -> int:
+        m, n = len(grid), len(grid[0])
         queue = deque([])
         fresh = 0
-        m, n = len(grid), len(grid[0])
 
         for i in range(m):
             for j in range(n):
-                if grid[i][j] == 2:
-                    queue.append((i, j))
-                elif grid[i][j] == 1:
-                    fresh += 1
-        
-        time = 0
-        while len(queue) > 0:
-            roundLength = len(queue)
-            
-            for _ in range(roundLength):
-                row, col = queue.popleft()
+                if grid[i][j] == 2: queue.append([i, j])
+                elif grid[i][j] == 1: fresh += 1
+        if fresh == 0: return 0
 
-                if col + 1 < n and grid[row][col + 1] == 1:
-                    fresh -= 1
-                    grid[row][col + 1] = 2
-                    queue.append((row, col + 1))
-                
-                if row + 1 < m and grid[row + 1][col] == 1:
-                    fresh -= 1
-                    grid[row + 1][col] = 2
-                    queue.append((row + 1, col))
-                
-                if col - 1 >= 0 and grid[row][col - 1] == 1:
-                    fresh -= 1
-                    grid[row][col - 1] = 2
-                    queue.append((row, col - 1))
-                
-                if row - 1 >= 0 and grid[row - 1][col] == 1:
-                    fresh -= 1
-                    grid[row - 1][col] = 2
-                    queue.append((row - 1, col))
+        roundLen, minutes = len(queue), 0
+        while len(queue) > 0:
+            r, c = queue.popleft()
+
+            if r + 1 < m and grid[r + 1][c] == 1:
+                grid[r + 1][c] = 2
+                queue.append([r + 1, c])
+                fresh -= 1
             
-            if len(queue) > 0:
-                time += 1
+            if c + 1 < n and grid[r][c + 1] == 1:
+                grid[r][c + 1] = 2
+                queue.append([r, c + 1])
+                fresh -= 1
+            
+            if r - 1 >= 0 and grid[r - 1][c] == 1:
+                grid[r - 1][c] = 2
+                queue.append([r - 1, c])
+                fresh -= 1
+            
+            if c - 1 >= 0 and grid[r][c - 1] == 1:
+                grid[r][c - 1] = 2
+                queue.append([r, c - 1])
+                fresh -= 1
+            
+            roundLen -= 1
+            if roundLen == 0:
+                minutes += 1
+                roundLen = len(queue)
         
-        return time if fresh <= 0 else -1
+        if fresh > 0: return -1
+        return minutes - 1
