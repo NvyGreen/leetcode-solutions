@@ -1,21 +1,18 @@
 class Solution:
-    def trap(self, height: List[int]) -> int:
-        start_max = 0
-        end_max = 0
-        start = 0
-        end = len(height) - 1
+    def trap(self, height: list[int]) -> int:
+        startMax, endMax = 0, 0
+        start, end = 0, len(height) - 1
         result = 0
 
         while start < end:
-            start_max = max(start_max, height[start])
-            end_max = max(end_max, height[end])
+            startMax = max(startMax, height[start])
+            endMax = max(endMax, height[end])
 
-            if start_max < end_max:
-                result += start_max - height[start]
+            if startMax < endMax:
+                result += startMax - height[start]
                 start += 1
             else:
-                result += end_max - height[end]
+                result += endMax - height[end]
                 end -= 1
-        
+
         return result
-        
