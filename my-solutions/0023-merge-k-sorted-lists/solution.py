@@ -4,26 +4,21 @@
 #         self.val = val
 #         self.next = next
 class Solution:
-    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:
-        if len(lists) == 0:
-            return None
-        elif len(lists) == 1:
-            return lists[0]
+    def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
+        k = len(lists)
+        if k == 0: return None
+        elif k == 1: return lists[0]
 
-        mid = len(lists) // 2
-        left = self.mergeKLists(lists[:mid])
-        right = self.mergeKLists(lists[mid:])
-
+        mid = k // 2
+        left, right = self.mergeKLists(lists[:mid]), self.mergeKLists(lists[mid:])
         return self.merge(left, right)
     
 
-    def merge(self, list1: Optional[ListNode], list2: Optional[ListNode]) -> Optional[ListNode]:
-        if not list1:
-            return list2
-        elif not list2:
-            return list1
-        
-        if list1.val < list2.val:
+    def merge(self, list1: ListNode | None, list2: ListNode | None) -> ListNode | None:
+        if not list2: return list1
+        if not list1: return list2
+
+        if list1.val <= list2.val:
             list1.next = self.merge(list1.next, list2)
             return list1
         else:
